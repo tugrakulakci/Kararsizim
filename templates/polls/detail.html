@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ poll.question }} · Kararsızım{% endblock %}
+
+{% block content %}
+  <article class="card">
+    <h1 class="poll-title">{{ poll.question }}</h1>
+    <p class="poll-byline">{{ poll.author.get_username }}</p>
+    {% include 'polls/_options.html' %}
+  </article>
+  <a class="button button-text back-link" href="{% url 'polls:home' %}">Anketlere dön</a>
+{% endblock %}

@@ -1,11 +1,35 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Anket oluştur · Kararsızım{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/poll-options.js' %}" defer></script>
+{% endblock %}
 
 {% block content %}
   <section class="card">
     <h1>Anket oluştur</h1>
-    <p>Anket oluşturma formu yakında burada olacak.</p>
-    <a class="button button-text" href="{% url 'polls:home' %}">Ana sayfaya dön</a>
+    <form class="poll-form" method="post">
+      {% csrf_token %}
+      {% include '_form_fields.html' %}
+      <fieldset class="option-editor" data-option-editor
+        data-option-prefix="{{ options.prefix }}" data-min-options="{{ options.min_num }}"
+        data-max-options="{{ options.max_num }}">
+        <legend>Seçenekler</legend>
+        {{ options.management_form }}
+        {{ options.non_form_errors }}
+        <div class="option-fields" data-option-rows>
+          {% for option in options %}
+            {% include 'polls/_option_field.html' with field=option.text number=forloop.counter only %}
+          {% endfor %}
+        </div>
+        <template>
+          {% include 'polls/_option_field.html' with field=options.empty_form.text only %}
+        </template>
+        <button class="button button-text" type="button" data-add-option hidden>Seçenek ekle</button>
+      </fieldset>
+      <button class="button button-primary" type="submit">Anketi yayımla</button>
+    </form>
   </section>
 {% endblock %}

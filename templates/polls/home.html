@@ -1,8 +1,32 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <section class="card empty-state" aria-labelledby="empty-heading">
-    <h1 id="empty-heading">Henüz anket yok. İlk soruyu sen sor.</h1>
-    <a class="button button-primary" href="{% url 'polls:new' %}">Anket oluştur</a>
-  </section>
+  {% if polls %}
+    <h1>Anketler</h1>
+    <div class="poll-feed">
+      {% for poll in polls %}
+        <article class="card">
+          <h2 class="poll-title"><a href="{{ poll.get_absolute_url }}">{{ poll.question }}</a></h2>
+          <p class="poll-byline">{{ poll.author.get_username }}</p>
+          {% include 'polls/_options.html' %}
+        </article>
+      {% endfor %}
+    </div>
+    {% if is_paginated %}
+      <nav class="pagination" aria-label="Anket sayfaları">
+        {% if page_obj.has_previous %}
+          <a class="button button-text" rel="prev" href="?page={{ page_obj.previous_page_number }}">Önceki</a>
+        {% endif %}
+        <span aria-current="page">Sayfa {{ page_obj.number }} / {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="button button-text" rel="next" href="?page={{ page_obj.next_page_number }}">Sonraki</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <section class="card empty-state" aria-labelledby="empty-heading">
+      <h1 id="empty-heading">Henüz anket yok. İlk soruyu sen sor.</h1>
+      <a class="button button-primary" href="{% url 'polls:new' %}">Anket oluştur</a>
+    </section>
+  {% endif %}
 {% endblock %}

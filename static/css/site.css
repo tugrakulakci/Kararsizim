@@ -128,12 +128,18 @@ h1 {
   background: var(--background);
 }
 
+.button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
 .auth-card {
   max-width: 480px;
   margin-inline: auto;
 }
 
-.auth-form {
+.auth-form,
+.poll-form {
   display: grid;
   gap: 16px;
 }
@@ -191,4 +197,89 @@ h1 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+.poll-feed,
+.poll-options,
+.option-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.poll-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 4vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.poll-title a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+.poll-title a:hover {
+  text-decoration-color: var(--purple);
+}
+
+.poll-byline {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+.poll-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poll-options li {
+  padding: 10px 14px;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.pagination,
+.option-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination {
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.back-link {
+  margin-top: 8px;
+}
+
+.option-editor {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.option-editor legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.option-editor [hidden] {
+  display: none;
+}
+
+.option-label {
+  justify-content: space-between;
+}
+
+.option-label .button,
+.option-editor > .button {
+  justify-self: start;
+  padding-inline: 8px;
 }

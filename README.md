@@ -1,6 +1,6 @@
 # Kararsızım
 
-Kararsızım, gündelik kararlar için Türkçe bir anket uygulaması. Faz 1’de ana sayfanın boş akışı, kayıt, giriş, çıkış ve üyeye açık anket oluşturma başlangıç sayfası çalışır. Ürün kuralları ve sonraki fazlar [proje rehberinde](docs/KARARSIZIM.md) yer alır.
+Kararsızım, gündelik kararlar için Türkçe bir anket uygulaması. Üyeler anket yayımlayabilir. Ortak akış ve anket bağlantıları herkese açıktır. Ürün kuralları ve sonraki fazlar [proje rehberinde](docs/KARARSIZIM.md) yer alır.
 
 ## Yerelde çalıştırma
 
@@ -13,7 +13,7 @@ uv run python manage.py migrate
 uv run python manage.py runserver
 ```
 
-Tarayıcıda [yerel ana sayfayı](http://127.0.0.1:8000/) açın. “Anket oluştur”a basıp kayıt olun. Kayıt sonrası korumalı başlangıç sayfası açılır. Ardından çıkış yapıp kullanıcı adınız ve parolanızla tekrar giriş yapabilirsiniz.
+Tarayıcıda [yerel ana sayfayı](http://127.0.0.1:8000/) açın ve “Anket oluştur”a basıp kayıt olun. Kayıttan sonra açılan formda bir soru ve en az iki seçenek yazın. Beş seçeneğe kadar “Seçenek ekle”yi kullanabilirsiniz. Anketi yayımlayın, ardından çıkış yapıp anket bağlantısını ve ana sayfadaki akışı misafir olarak açın.
 
 `DATABASE_URL` boşken Django yerel SQLite veritabanını kullanır. `.env.example` içindeki gizli anahtar yalnızca yerel geliştirme içindir. Ortamda tanımlanan değişkenler `.env` dosyasındaki değerlerin önüne geçer.
 
@@ -29,8 +29,8 @@ DATABASE_URL= uv run python manage.py test
 
 ## Supabase PostgreSQL bağlantısı
 
-Uygulama Supabase’e Django ORM üzerinden bağlanır. Bu uygulamaya ayrılmış Supabase projesinin **Data API** ayarından **Enable Data API** seçeneğini ilk migration’dan önce kapatın. Bağlantı dizelerini ve gizli anahtarı ortam değişkeni olarak saklayın. [Supabase Data API ayarları](https://supabase.com/docs/guides/api/securing-your-api#disable-the-data-api)
+Uygulama Supabase’e Django ORM üzerinden bağlanır. Django tabloları `kararsizim` şemasında yer alır. Uygulama rolünün `search_path` değeri bu şemayı göstermeli ve şema Data API’nin erişimine açılmamalıdır. Bağlantı dizelerini ve gizli anahtarı ortam değişkeni olarak saklayın. [Supabase Data API ayarları](https://supabase.com/docs/guides/api/securing-your-api)
 
-- `DATABASE_URL` için Supabase panelindeki **Connect** bölümünden alınan PostgreSQL bağlantı dizesini kullanın. Django varsayılan olarak TLS ister. Uygulama çalışırken paylaşımlı işlem havuzu kullanılabilir. Migration için doğrudan bağlantıyı veya oturum havuzunu kullanarak `uv run python manage.py migrate` komutunu hedef ortamda çalıştırın. [Supabase bağlantı türleri](https://supabase.com/docs/guides/database/connecting-to-postgres)
+- `DATABASE_URL` için Supabase panelindeki **Connect** bölümünden PostgreSQL uç noktasını alın ve uygulama rolünün kimlik bilgilerini kullanın. Supabase kök sertifikasını kaydedip `sslmode=verify-full` ve `sslrootcert` ile sunucuyu doğrulayın. Yerel geliştirme ve migration için oturum havuzunu veya doğrudan bağlantıyı kullanın. [Supabase bağlantı türleri](https://supabase.com/docs/guides/database/connecting-to-postgres) · [TLS ayarları](https://supabase.com/docs/guides/platform/ssl-enforcement)
 - `DJANGO_SECRET_KEY` her ortam için ayrı, rastgele bir anahtar olmalıdır. `DJANGO_DEBUG=False` kullanıldığında güvenli çerezler ve HTTPS yönlendirmesi devreye girer.
 - `DJANGO_ALLOWED_HOSTS` için izinli alan adlarını, `DJANGO_CSRF_TRUSTED_ORIGINS` için `https://` dahil güvenilen kaynakları virgülle ayırarak girin.
