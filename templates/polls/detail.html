@@ -5,8 +5,33 @@
 {% block content %}
   <article class="card">
     <h1 class="poll-title">{{ poll.question }}</h1>
-    <p class="poll-byline">{{ poll.author.get_username }}</p>
-    {% include 'polls/_options.html' %}
+    <p class="poll-byline">{{ poll.author.get_username }} · {{ total_votes }} oy{% if poll.is_closed %} · <span class="poll-status">Kapalı</span>{% endif %}</p>
+    {% if notice %}<p class="form-notice" role="alert">{{ notice }}</p>{% endif %}
+
+    {% if show_results %}
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading">Sonuçlar</h2>
+        {% include 'polls/_results.html' with options=options total_votes=total_votes selected_option_id=selected_option_id only %}
+        {% if current_vote %}
+          <p class="selected-vote">Bu ankette daha önce oy kullandın.</p>
+        {% elif not poll.is_closed %}
+          <a class="button button-primary" href="{{ poll.get_absolute_url }}">Oy ver</a>
+        {% endif %}
+      </section>
+    {% else %}
+      <form class="detail-vote-form" method="post" action="{% url 'polls:vote' poll.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="return_to" value="detail">
+        <fieldset class="vote-choice-set">
+          <legend>Bir seçenek seç</legend>
+          {{ vote_form.option }}
+          {{ vote_form.option.errors }}
+        </fieldset>
+        <button class="button button-primary" type="submit">Oy ver</button>
+      </form>
+      <a class="button button-text results-link" href="{{ poll.get_absolute_url }}?gorunum=sonuclar">Sonuçları gör</a>
+    {% endif %}
+    {% include 'polls/_owner_actions.html' with poll=poll user=user only %}
   </article>
   <a class="button button-text back-link" href="{% url 'polls:home' %}">Anketlere dön</a>
 {% endblock %}

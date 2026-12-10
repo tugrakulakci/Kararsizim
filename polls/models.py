@@ -4,9 +4,14 @@ from django.urls import reverse
 
 
 class Poll(models.Model):
-    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="polls")
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="polls",
+    )
     question = models.CharField("Soru", max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
+    is_closed = models.BooleanField(default=False)
 
     class Meta:
         ordering = ("-created_at", "-id")
@@ -24,5 +29,31 @@ class PollOption(models.Model):
     class Meta:
         ordering = ("position",)
         constraints = [
-            models.UniqueConstraint(fields=("poll", "position"), name="polls_option_position_unique"),
+            models.UniqueConstraint(
+                fields=("poll", "position"),
+                name="polls_option_position_unique",
+            ),
+        ]
+
+    def __str__(self):
+        return self.text
+
+
+class Vote(models.Model):
+    poll = models.ForeignKey(
+        Poll,
+        on_delete=models.CASCADE,
+        related_name="votes",
+        db_index=False,
+    )
+    option = models.ForeignKey(PollOption, on_delete=models.CASCADE, related_name="votes")
+    voter_key = models.CharField(max_length=80, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("poll", "voter_key"),
+                name="polls_vote_voter_unique",
+            ),
         ]

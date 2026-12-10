@@ -54,3 +54,19 @@ PollOptionFormSet = forms.formset_factory(
     validate_max=True,
     absolute_max=6,
 )
+
+
+class VoteForm(forms.Form):
+    option = forms.ModelChoiceField(
+        queryset=PollOption.objects.none(),
+        label="Bir seçenek seç",
+        widget=forms.RadioSelect,
+        error_messages={
+            "required": "Oy vermek için bir seçenek seç.",
+            "invalid_choice": "Bu ankete ait bir seçenek seç.",
+        },
+    )
+
+    def __init__(self, poll, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["option"].queryset = poll.options.all()

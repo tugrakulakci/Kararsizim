@@ -1,0 +1,15 @@
+{% if user.is_authenticated and poll.author_id == user.pk %}
+  <div class="poll-owner-actions" aria-label="Anket yönetimi">
+    {% if not poll.is_closed %}
+      <form method="post" action="{% url 'polls:close' poll.pk %}">
+        {% csrf_token %}
+        {% if feed_page %}
+          <input type="hidden" name="return_to" value="feed">
+          <input type="hidden" name="feed_page" value="{{ feed_page }}">
+        {% endif %}
+        <button class="button button-muted" type="submit">Anketi kapat</button>
+      </form>
+    {% endif %}
+    <a class="button button-danger" href="{% url 'polls:delete' poll.pk %}">Anketi sil</a>
+  </div>
+{% endif %}

@@ -7,6 +7,7 @@ from django.views.decorators.cache import never_cache
 from django.views.generic import FormView
 
 from .forms import LoginForm, RegistrationForm
+from polls.identity import GUEST_VOTER_COOKIE, claim_guest_votes, read_guest_token
 
 
 class LocalRedirectMixin(auth_views.RedirectURLMixin):
@@ -21,9 +22,20 @@ class LoginView(LocalRedirectMixin, auth_views.LoginView):
     authentication_form = LoginForm
     template_name = "accounts/login.html"
 
+    def form_valid(self, form):
+        guest_token = read_guest_token(self.request) if not self.request.user.is_authenticated else None
+        response = super().form_valid(form)
+        if guest_token:
+            claim_guest_votes(guest_token, form.get_user())
+        response.delete_cookie(GUEST_VOTER_COOKIE)
+        return response
+
 
 class LogoutView(LocalRedirectMixin, auth_views.LogoutView):
-    pass
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+        response.delete_cookie(GUEST_VOTER_COOKIE)
+        return response
 
 
 @method_decorator(never_cache, name="dispatch")
@@ -36,9 +48,12 @@ class RegistrationView(LocalRedirectMixin, FormView):
         return super().get_context_data(next=self.get_redirect_url(), **kwargs)
 
     def form_valid(self, form):
+        guest_token = read_guest_token(self.request) if not self.request.user.is_authenticated else None
         try:
             with transaction.atomic():
                 user = form.save()
+                if guest_token:
+                    claim_guest_votes(guest_token, user)
         except IntegrityError:
             # A concurrent registration may have claimed the username or email.
             form.check_for_duplicates()
@@ -47,4 +62,6 @@ class RegistrationView(LocalRedirectMixin, FormView):
             raise
 
         login(self.request, user)
-        return HttpResponseRedirect(self.get_success_url())
+        response = HttpResponseRedirect(self.get_success_url())
+        response.delete_cookie(GUEST_VOTER_COOKIE)
+        return response

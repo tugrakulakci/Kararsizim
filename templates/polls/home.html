@@ -5,10 +5,25 @@
     <h1>Anketler</h1>
     <div class="poll-feed">
       {% for poll in polls %}
-        <article class="card">
+        <article class="card" id="poll-{{ poll.pk }}">
           <h2 class="poll-title"><a href="{{ poll.get_absolute_url }}">{{ poll.question }}</a></h2>
-          <p class="poll-byline">{{ poll.author.get_username }}</p>
-          {% include 'polls/_options.html' %}
+          <p class="poll-byline">{{ poll.author.get_username }} · {{ poll.total_votes }} oy{% if poll.is_closed %} · <span class="poll-status">Kapalı</span>{% endif %}</p>
+          {% if poll.current_vote or poll.is_closed %}
+            {% include 'polls/_results.html' with options=poll.result_options total_votes=poll.total_votes selected_option_id=poll.selected_option_id only %}
+          {% else %}
+            <form class="feed-vote-form" method="post" action="{% url 'polls:vote' poll.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="return_to" value="feed">
+              <input type="hidden" name="feed_page" value="{{ page_obj.number }}">
+              <fieldset class="vote-choice-set">
+                <legend class="visually-hidden">{{ poll.question }} için bir seçenek seç</legend>
+                {{ poll.vote_form.option }}
+              </fieldset>
+              <button class="button button-primary" type="submit">Oy ver</button>
+            </form>
+          {% endif %}
+          <a class="button button-text results-link" href="{{ poll.get_absolute_url }}?gorunum=sonuclar">Sonuçları gör</a>
+          {% include 'polls/_owner_actions.html' with poll=poll user=user feed_page=page_obj.number only %}
         </article>
       {% endfor %}
     </div>

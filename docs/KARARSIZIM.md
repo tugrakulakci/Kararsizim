@@ -19,7 +19,7 @@ Takip mekanizması yoktur. Her anket yayımlandığı anda ortak akışa girer. 
 
 - Ortak akış en yeni anketten en eskiye sıralanır. Aynı zamanda yayımlanan anketlerde kimlik alanı ikinci sıralama ölçütüdür. Sayfa başına 20 anket gösterilir ve eski anketlere sayfalamayla erişilir.
 - Anket tek bir metin sorusundan ve metin seçeneklerinden oluşur. Soru en fazla 200, seçenek en fazla 80 karakterdir. Baş ve son boşluklar temizlenir. Dolu seçenek sayısı 2–5 olmalıdır. Aynı metnin büyük/küçük harf farkıyla tekrarına form hatası gösterilir. Kullanılmayan isteğe bağlı alanlar boş kalabilir.
-- Anketler süresiz açıktır. Yazar kendi anketinde de oy verebilir. Gönderilmiş oy değiştirilemez. Herkes oy vermeden de “Sonuçları gör” bağlantısıyla dağılıma bakabilir.
+- Anketler yazarları kapatana kadar açıktır. Yazar kendi anketinde de oy verebilir. Gönderilmiş oy değiştirilemez. Kapalı anket yeni oy almaz; akışta ve doğrudan bağlantısında sonuçları görünür. Yazar giriş yaptığında anketini kapatabilir veya onay ekranından kalıcı olarak silebilir. Herkes oy vermeden de “Sonuçları gör” bağlantısıyla dağılıma bakabilir.
 - Kayıt için kullanıcı adı, e-posta ve parola zorunludur. Kullanıcı adı ve e-posta ayrı ayrı benzersizdir. Üye, kullanıcı adı ve parolasıyla giriş yapar. E-posta doğrulaması, parola sıfırlama, yorum, bildirim, görsel yükleme ve kullanıcıların yayımlanmış anketleri düzenlemesi ileri sürümlere bırakılır.
 - Kullanıcı adında `a-z` harfleri, Türkçe harfler, rakamlar ve alt çizgi kullanılabilir. Kayıt ve giriş Türkçe büyük-küçük harf eşlemesini kullanır. `İ/i` ve `I/ı` ayrı eşleşme çiftleridir.
 
@@ -27,17 +27,17 @@ Takip mekanizması yoktur. Her anket yayımlandığı anda ortak akışa girer. 
 
 | Ekran | Kullanıcının gördüğü ve yaptığı |
 | --- | --- |
-| Ana sayfa · `/` | Üstte Kararsızım ve “Anket oluştur” eylemi. Misafire “Giriş yap”, üyeye kullanıcı adı ve “Çıkış yap” gösterilir. Her kartta soru, yazarın kullanıcı adı, seçenekler, toplam oy ve kalıcı detay bağlantısı bulunur. Akış boşsa “Henüz anket yok. İlk soruyu sen sor.” ve oluşturma düğmesi görünür. |
-| Anket · `/anket/<id>/` | Doğrudan bağlantıyla açılır. Seçim tek başına oy göndermez. Kullanıcı bir seçeneği işaretler ve “Oy ver” düğmesine basar. Başarılı işlemden sonra aynı anketin sonuçları açılır. Daha önce oy verdiyse seçtiği şık işaretlidir. Olmayan anket için 404 sayfasından akışa dönülebilir. |
+| Ana sayfa · `/` | Üstte Kararsızım ve “Anket oluştur” eylemi. Misafire “Giriş yap”, üyeye kullanıcı adı ve “Çıkış yap” gösterilir. Her kartta soru, yazarın kullanıcı adı, seçenekler, toplam oy ve kalıcı detay bağlantısı bulunur. Sahibine “Anketi kapat” ve “Anketi sil” eylemleri görünür. Akış boşsa “Henüz anket yok. İlk soruyu sen sor.” ve oluşturma düğmesi görünür. |
+| Anket · `/anket/<id>/` | Doğrudan bağlantıyla açılır. Seçim tek başına oy göndermez. Kullanıcı bir seçeneği işaretler ve “Oy ver” düğmesine basar. Başarılı işlemden sonra aynı anketin sonuçları açılır. Daha önce oy verdiyse seçtiği şık işaretlidir. Kapalı ankette yalnızca sonuçlar görünür. Sahibi kapatma ve silme eylemlerini kullanır. Olmayan anket için 404 sayfasından akışa dönülebilir. |
 | Sonuçlar · `/anket/<id>/?gorunum=sonuclar` | Seçenek sırası korunur. Her satırda seçenek adı, oy sayısı, tam sayıya yuvarlanmış yüzde ve yatay çubuk bulunur. Toplam 0 ise tüm yüzdeler %0 ve mesaj “Henüz oy yok.” olur. Oy vermeyen kişi “Oy ver” ile seçim ekranına dönebilir. |
 | Yeni anket · `/anket/yeni/` | İlk açılışta soru ve iki seçenek alanı vardır. “Seçenek ekle” ile beşe kadar çıkılır. İkinin üzerindeki seçenekler kaldırılabilir. “Anketi yayımla” başarılı olunca detay sayfasına götürür. Hata ilgili alanın yanında görünür ve yazılanlar korunur. |
 | Kayıt ve giriş · `/kayit/` ve `/giris/` | Misafir “Anket oluştur”a bastığında giriş ekranında hem giriş hem kayıt yolu sunulur. İki yol da başarılı olunca kullanıcı anket formuna döner. Ana menüden normal giriş yapan kişi ortak akışa gider. |
 
 ### Görsel dil
 
-Açık kırık beyaz zemin (`#FAF8FF`), beyaz kartlar ve koyu mürekkep rengi metin (`#222033`) kullan. Ana düğmeler mor (`#6233C6`) üzerine beyaz yazılı olsun. Seçilen şıkkı açık lila dolguyla, mor kenarlıkla ve işaretle vurgula. Mercan ve turkuazı sonuç çubuklarında kullan. Sayılar çubukların dışında, koyu ve okunaklı kalsın.
+Kırık beyaz zemin (`#F5F4F8`), beyaz kartlar ve koyu metin (`#242238`) kullan. Ana düğmeler mor (`#7041DF`) üzerine beyaz yazılı olsun. Seçilen şıkkı açık lila dolguyla ve mor kenarlıkla vurgula. Sonuç çubuklarında mavi (`#4D74D9`) ve turkuaz kullan; kartların üst kenar vurguları mor, mavi ve turkuaz arasında değişebilir. Sayılar çubukların dışında, koyu ve okunaklı kalsın.
 
-Telefon ekranında tek sütun kullan. Masaüstünde akışı yaklaşık 680 piksel genişliğinde ortala. Kartın en belirgin metni soru olsun. Şıkların tüm satırı seçilebilsin. Yerleşimi 360 piksel genişlikte ve uzun Türkçe sorularla dene. Sistem yazı tipleri, belirgin klavye odağı, etiketli radyo düğmeleri ve en az 44 piksel yüksekliğinde dokunma alanları kullan.
+Telefon ekranında tek sütun kullan; geniş ekranlarda kartları yan yana yerleştir. Kartın en belirgin metni soru olsun. Şıkların tüm satırı seçilebilsin. Yerleşimi 360 piksel genişlikte ve uzun Türkçe sorularla dene. Sistem yazı tipleri, belirgin klavye odağı, etiketli radyo düğmeleri ve en az 44 piksel yüksekliğinde dokunma alanları kullan.
 
 ## Teknik tasarım
 
@@ -56,7 +56,7 @@ Telefon ekranında tek sütun kullan. Masaüstünde akışı yaklaşık 680 piks
 
 1. Üyenin oy anahtarını sunucuda hesap kimliğinden üret. Misafir için anket formunu gösterirken rastgele bir tarayıcı kimliği oluştur ve imzalı, kalıcı, `HttpOnly`, `SameSite=Lax` çerezde tut. Canlı ortamda `Secure` kullan. Misafir ve üye anahtarlarına farklı önekler ver. Oy sahibi anahtarını form alanından kabul etme.
 2. Oy isteğini CSRF korumalı `POST /anket/<id>/oy/` ile işle. Misafir çerezi yoksa formu yeniden aç ve oy kaydetmeden tekrar denemesini iste. Seçim eksikse veya başka ankete aitse toplam değişmez. Mevcut oy ve eşzamanlı çift tıklama durumunda benzersizlik kısıtı ikinci kaydı engeller. Başarılı POST sonrasında detay sayfasına yönlendir.
-3. Misafir aynı tarayıcıda giriş yaptığında, o ankette önce üye anahtarını, ardından mevcut misafir anahtarını kontrol et. Bulduğun oyu göster. İki kimliğin de geçmişte oyu varsa üyenin seçimini göster ve geçmiş toplamı koru. Üye olarak verilen oy, giriş yapılan diğer cihazlarda da hesaptan tanınır.
+3. Misafir giriş yaptığında misafir oylarını, o ankette henüz üye oyu yoksa hesabına aktar; girişten sonra misafir çerezini temizle. İki kimliğin de geçmişte oyu varsa üyenin seçimini göster ve geçmiş toplamı koru. Çıkış ve hesap değiştirme sonrasında eski tarayıcı kimliği yeni hesaba taşınmaz. Üye olarak verilen oy, giriş yapılan diğer cihazlarda da hesaptan tanınır.
 4. Misafir oyu tarayıcı düzeyinde tanınır. Çerez silme veya başka bir tarayıcı kullanma yeni bir misafir kimliği oluşturabilir. Prototipte kişi başına mutlak tek oy garantisi yoktur. IP adresi veya cihaz parmak izi toplama.
 
 ### Çalıştırma ve yayın

@@ -1,0 +1,16 @@
+{% if not total_votes %}<p>Henüz oy yok.</p>{% endif %}
+<ol class="poll-results">
+  {% for option in options %}
+    <li class="poll-result{% if option.pk == selected_option_id %} is-selected{% endif %}">
+      <div class="result-label">
+        <span>{{ option.text }}</span>
+        <strong>{{ option.vote_count }} oy · %{{ option.percentage }}</strong>
+      </div>
+      <div class="result-track" role="progressbar" aria-label="{{ option.text }} oy oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ option.percentage }}">
+        <span class="result-fill" style="width: {{ option.percentage }}%"></span>
+      </div>
+      {% if option.pk == selected_option_id %}<span class="selected-vote">Senin seçimin</span>{% endif %}
+    </li>
+  {% endfor %}
+</ol>
+<p class="total-votes">Toplam {{ total_votes }} oy</p>

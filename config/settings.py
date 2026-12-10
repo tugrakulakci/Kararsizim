@@ -9,10 +9,19 @@ env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
-ALLOWED_HOSTS = env.list(
-    "DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "[::1]"]
-)
-CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
+vercel_hosts = [
+    env(name, default="")
+    for name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL")
+]
+vercel_hosts = [host for host in vercel_hosts if host]
+ALLOWED_HOSTS = [
+    *env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "[::1]"]),
+    *vercel_hosts,
+]
+CSRF_TRUSTED_ORIGINS = [
+    *env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[]),
+    *(f"https://{host}" for host in vercel_hosts),
+]
 
 INSTALLED_APPS = [
     "django.contrib.auth",
@@ -52,7 +61,8 @@ database = (
 )
 if database["ENGINE"] == "django.db.backends.postgresql":
     options = database.setdefault("OPTIONS", {})
-    options.setdefault("sslmode", "require")
+    options["sslmode"] = "verify-full"
+    options.setdefault("sslrootcert", str(BASE_DIR / "supabase-ca.crt"))
     options["prepare_threshold"] = None
     database["DISABLE_SERVER_SIDE_CURSORS"] = True
 DATABASES = {"default": database}
@@ -71,6 +81,10 @@ LOGOUT_REDIRECT_URL = "polls:home"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = not DEBUG
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_HSTS_SECONDS = env.int(
+    "DJANGO_SECURE_HSTS_SECONDS", default=0 if DEBUG else 3600
+)
 
 LANGUAGE_CODE = "tr"
 TIME_ZONE = "Europe/Istanbul"
