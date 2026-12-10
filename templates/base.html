@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Kararsızım{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navigation" aria-label="Ana menü">
+        <a class="brand" href="{% url 'polls:home' %}">Kararsızım</a>
+        <div class="navigation-actions">
+          {% if user.is_authenticated %}
+            <span class="username">{{ user.get_username }}</span>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button class="button button-text" type="submit">Çıkış yap</button>
+            </form>
+          {% else %}
+            <a class="button button-text" href="{% url 'accounts:login' %}">Giriş yap</a>
+          {% endif %}
+          <a class="button button-primary" href="{% url 'polls:new' %}">Anket oluştur</a>
+        </div>
+      </nav>
+    </header>
+    <main class="page">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

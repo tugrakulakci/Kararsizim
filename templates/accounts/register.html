@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Kayıt ol · Kararsızım{% endblock %}
+
+{% block content %}
+  <section class="card auth-card">
+    <h1>Kayıt ol</h1>
+    <form class="auth-form" method="post">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% include 'accounts/_form_fields.html' %}
+      <button class="button button-primary" type="submit">Kayıt ol</button>
+    </form>
+    <p class="auth-switch">Zaten hesabın var mı?
+      <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Giriş yap</a>
+    </p>
+  </section>
+{% endblock %}
