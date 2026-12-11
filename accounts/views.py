@@ -23,7 +23,11 @@ class LoginView(LocalRedirectMixin, auth_views.LoginView):
     template_name = "accounts/login.html"
 
     def form_valid(self, form):
-        guest_token = read_guest_token(self.request) if not self.request.user.is_authenticated else None
+        guest_token = (
+            read_guest_token(self.request)
+            if not self.request.user.is_authenticated
+            else None
+        )
         response = super().form_valid(form)
         if guest_token:
             claim_guest_votes(guest_token, form.get_user())
@@ -48,7 +52,11 @@ class RegistrationView(LocalRedirectMixin, FormView):
         return super().get_context_data(next=self.get_redirect_url(), **kwargs)
 
     def form_valid(self, form):
-        guest_token = read_guest_token(self.request) if not self.request.user.is_authenticated else None
+        guest_token = (
+            read_guest_token(self.request)
+            if not self.request.user.is_authenticated
+            else None
+        )
         try:
             with transaction.atomic():
                 user = form.save()

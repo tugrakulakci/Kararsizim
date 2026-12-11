@@ -22,6 +22,20 @@ Eski sürümün misafir çerezleri geçersiz kılınır; bu oylar toplamda kalı
 
 `DATABASE_URL` boşken Django yerel SQLite veritabanını kullanır. `.env.example` içindeki gizli anahtar yalnızca yerel geliştirme içindir. Ortamda tanımlanan değişkenler `.env` dosyasındaki değerlerin önüne geçer.
 
+## Proje yapısı
+
+- `config/`: Django ayarları, ana URL yönlendirmeleri ve WSGI girişi.
+- `accounts/`: kullanıcı modeli, kayıt/giriş formları ve hesap akışları.
+- `polls/`: anket, seçenek ve oy modelleri; anket akışı ve oy işlemleri.
+- `templates/`: ortak sayfa düzeni ve hesap/anket ekranları.
+- `static/`: ortak CSS ve anket seçeneklerini düzenleyen JavaScript.
+- `docs/`: ürün gereksinimleri ve oturum devri notları.
+- `manage.py`, `pyproject.toml`, `uv.lock`: Django komutları, bağımlılıklar ve kilitli sürümler.
+
+## PyCharm yorumlayıcısı
+
+`uv sync` proje kökünde `.venv` ortamını oluşturur. PyCharm'da **Settings/Preferences → Project → Python Interpreter** bölümünden mevcut ortam olarak `.venv/bin/python` dosyasını seçin. Bu proje yorumlayıcısı seçili değilse Django import'ları editörde çözümlenmemiş görünebilir; terminalde `uv run` ile uygulama çalışırken PyCharm yine de kırmızı işaret gösterebilir.
+
 ## Kontroller
 
 Yerel `.env` dosyasında `DATABASE_URL` değerini boş bırakarak aşağıdaki komutları çalıştırın. Django testi ayrı bir SQLite test veritabanında çalışır.

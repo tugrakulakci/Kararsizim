@@ -22,7 +22,12 @@ class Poll(models.Model):
 
 
 class PollOption(models.Model):
-    poll = models.ForeignKey(Poll, on_delete=models.CASCADE, related_name="options", db_index=False)
+    poll = models.ForeignKey(
+        Poll,
+        on_delete=models.CASCADE,
+        related_name="options",
+        db_index=False,
+    )
     text = models.CharField("Seçenek", max_length=80)
     position = models.PositiveSmallIntegerField()
 

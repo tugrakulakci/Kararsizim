@@ -21,7 +21,7 @@ Run these commands from the repository root with Python 3.12 and `uv`. Copy `.en
 
 ## Coding Style
 
-Use four spaces in Python and two in templates and CSS. Use `snake_case` for functions and `PascalCase` for classes. Keep domain logic in its owning Django app. Use named, app-namespaced routes such as `polls:home` in templates and redirects. Keep visible copy in Turkish and preserve the distinct username case pairs `İ/i` and `I/ı`.
+Use four spaces in Python and two in templates, CSS, JavaScript, and Markdown; `.editorconfig` applies these rules. Use `snake_case` for functions and `PascalCase` for classes. Keep domain logic in its owning Django app. Use named, app-namespaced routes such as `polls:home` in templates and redirects. Keep visible copy in Turkish and preserve the distinct username case pairs `İ/i` and `I/ı`.
 
 ## Testing
 

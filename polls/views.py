@@ -107,8 +107,14 @@ def _render_poll_detail(
             "vote_form": vote_form,
             "current_vote": current_vote,
             "selected_option_id": current_vote.option_id if current_vote else None,
-            "show_results": poll.is_closed or current_vote is not None
-            or (request.method in {"GET", "HEAD"} and request.GET.get("gorunum") == "sonuclar"),
+            "show_results": (
+                poll.is_closed
+                or current_vote is not None
+                or (
+                    request.method in {"GET", "HEAD"}
+                    and request.GET.get("gorunum") == "sonuclar"
+                )
+            ),
             "notice": notice,
         },
     )
@@ -151,7 +157,11 @@ class PollFeedView(ListView):
 
         for poll in polls:
             poll.current_vote = next(
-                (votes_by_poll[(poll.pk, key)] for key in voter_keys if (poll.pk, key) in votes_by_poll),
+                (
+                    votes_by_poll[(poll.pk, key)]
+                    for key in voter_keys
+                    if (poll.pk, key) in votes_by_poll
+                ),
                 None,
             )
             poll.selected_option_id = poll.current_vote.option_id if poll.current_vote else None

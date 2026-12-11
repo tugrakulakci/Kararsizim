@@ -6,7 +6,14 @@
         <span>{{ option.text }}</span>
         <strong>{{ option.vote_count }} oy · %{{ option.percentage }}</strong>
       </div>
-      <div class="result-track" role="progressbar" aria-label="{{ option.text }} oy oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ option.percentage }}">
+      <div
+        class="result-track"
+        role="progressbar"
+        aria-label="{{ option.text }} oy oranı"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ option.percentage }}"
+      >
         <span class="result-fill" style="width: {{ option.percentage }}%"></span>
       </div>
       {% if option.pk == selected_option_id %}<span class="selected-vote">Senin seçimin</span>{% endif %}
