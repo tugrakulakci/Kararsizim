@@ -23,7 +23,7 @@
             </form>
           {% endif %}
           <a class="button button-text results-link" href="{{ poll.get_absolute_url }}?gorunum=sonuclar">Sonuçları gör</a>
-          {% include 'polls/_owner_actions.html' with poll=poll user=user feed_page=page_obj.number only %}
+          {% include 'polls/_owner_actions.html' with poll=poll user=user feed_page=page_obj.number csrf_token=csrf_token only %}
         </article>
       {% endfor %}
     </div>

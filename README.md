@@ -29,7 +29,7 @@ Yerel `.env` dosyasında `DATABASE_URL` değerini boş bırakarak aşağıdaki k
 ```sh
 uv run python manage.py check
 uv run python manage.py makemigrations --check --dry-run
-DATABASE_URL= uv run python manage.py test
+DJANGO_DEBUG=True DATABASE_URL= uv run python manage.py test
 ```
 
 ## Supabase PostgreSQL bağlantısı
@@ -53,6 +53,8 @@ GitHub deposunu Vercel'e aktarın ve `main` dalını Production Branch olarak se
 - `DJANGO_SECURE_HSTS_SECONDS`: üretim ayarlarında varsayılan 3600 saniyedir; özel bir süre gerekiyorsa ayarlayın.
 
 Vercel proje ayarlarında **Automatically expose System Environment Variables** seçeneğini açın; uygulama Vercel dağıtım alan adlarını bu değişkenlerden okur. `DATABASE_URL` için Supabase'in işlem havuzu URI'sini seçin; yerel sertifika dosyasına işaret eden `sslrootcert` sorgu parametresini Vercel değerine taşımayın. `supabase-ca.crt` repoda bulunduğu için sunucu sertifikası `verify-full` ile doğrulanır.
+
+Vercel Preview ve Production, 50 karakterden kısa, Django’nun geliştirme anahtarı önekiyle başlayan veya düşük karakter çeşitliliğine sahip `DJANGO_SECRET_KEY` değerlerini reddeder. Yerel örnek anahtarı yalnızca geliştirme içindir.
 
 `check --deploy` içindeki `security.W005` ve `security.W021` uyarıları HSTS alt alan adı ve preload politikasıyla ilgilidir. Tüm özel alt alan adlarının HTTPS kullandığı doğrulanmadan bu iki ayarı etkinleştirmeyin.
 

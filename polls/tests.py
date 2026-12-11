@@ -1,5 +1,6 @@
 from datetime import timedelta
 import hashlib
+import re
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -581,3 +582,43 @@ class PollManagementTests(TestCase):
         self.poll.refresh_from_db()
         self.assertFalse(self.poll.is_closed)
         self.assertTrue(Poll.objects.filter(pk=self.poll.pk).exists())
+
+
+    def test_close_form_has_a_valid_csrf_token_in_feed_and_detail(self):
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.author)
+        close_token = None
+
+        for path in (reverse("polls:home"), self.poll.get_absolute_url()):
+            with self.subTest(path=path):
+                response = csrf_client.get(path)
+                html = response.content.decode()
+                close_form = re.search(
+                    rf'<form method="post" action="{re.escape(self.close_url)}">(.*?)</form>',
+                    html,
+                    flags=re.DOTALL,
+                )
+                self.assertIsNotNone(close_form)
+                token = re.search(
+                    r'name="csrfmiddlewaretoken" value="([^"]+)"',
+                    close_form.group(1),
+                )
+                self.assertIsNotNone(token)
+                if token is None:
+                    continue
+                if path == self.poll.get_absolute_url():
+                    close_token = token.group(1)
+
+        if close_token is None:
+            self.fail("Anket detayındaki kapatma formunda CSRF token bulunamadı.")
+
+        response = csrf_client.post(
+            self.close_url,
+            {"csrfmiddlewaretoken": close_token},
+        )
+        self.assertRedirects(
+            response,
+            f"{self.poll.get_absolute_url()}?gorunum=sonuclar",
+        )
+        self.poll.refresh_from_db()
+        self.assertTrue(self.poll.is_closed)

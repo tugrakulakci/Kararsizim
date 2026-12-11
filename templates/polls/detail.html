@@ -31,7 +31,7 @@
       </form>
       <a class="button button-text results-link" href="{{ poll.get_absolute_url }}?gorunum=sonuclar">Sonuçları gör</a>
     {% endif %}
-    {% include 'polls/_owner_actions.html' with poll=poll user=user only %}
+    {% include 'polls/_owner_actions.html' with poll=poll user=user csrf_token=csrf_token only %}
   </article>
   <a class="button button-text back-link" href="{% url 'polls:home' %}">Anketlere dön</a>
 {% endblock %}

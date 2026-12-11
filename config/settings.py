@@ -2,6 +2,8 @@ from pathlib import Path
 
 import environ
 
+from .security import validate_deployment_secret_key
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env()
@@ -9,6 +11,9 @@ env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
+vercel_environment = env("VERCEL_ENV", default="")
+if vercel_environment in {"production", "preview"}:
+    validate_deployment_secret_key(SECRET_KEY)
 vercel_hosts = [
     env(name, default="")
     for name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL")
@@ -48,7 +53,10 @@ TEMPLATES = [
         "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
-            "context_processors": ["django.contrib.auth.context_processors.auth"],
+            "context_processors": [
+                "django.template.context_processors.csrf",
+                "django.contrib.auth.context_processors.auth",
+            ],
         },
     },
 ]
